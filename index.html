@@ -9,7 +9,6 @@
   <meta property="og:title" content="Frank John Begornia · Senior Full-Stack Web Developer">
   <meta property="og:description" content="12 years building web applications with Vue, Nuxt, Node.js, PostgreSQL, Docker and Kubernetes.">
   <meta property="og:type" content="profile">
-  <link rel="icon" href="favicon/favicon-32x32.png" sizes="32x32">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -109,6 +108,7 @@
     nav a { font-size: 0.9rem; color: var(--muted); text-decoration: none; }
     nav a:hover { color: var(--ink); }
     @media (max-width: 40rem) { nav li.opt { display: none; } }
+    @media (max-width: 24rem) { nav li.tiny { display: none; } }
 
     /* Hero */
     .hero { padding-block: clamp(4rem, 12vw, 8.5rem) clamp(3rem, 8vw, 5.5rem); }
@@ -175,7 +175,7 @@
            border: 1px solid currentColor; border-radius: 999px; padding: 0.25rem 0.5rem; margin-left: 0.5rem; vertical-align: 2px; }
 
     /* Skills */
-    .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1rem; }
+    .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1rem; }
     .skill {
       background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 1.4rem 1.4rem 1.2rem;
     }
@@ -187,7 +187,7 @@
     }
 
     /* Work */
-    .work { display: grid; grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); gap: 1rem; }
+    .work { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1rem; }
     .card {
       position: relative; display: flex; flex-direction: column; gap: 0.7rem;
       background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 1.5rem;
@@ -200,7 +200,7 @@
     .card .tag { font: 500 0.72rem/1 var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--accent); }
 
     /* Principles */
-    .principles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 0 2.5rem; counter-reset: p; }
+    .principles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 0 2.5rem; counter-reset: p; }
     .principles li { counter-increment: p; padding: 1rem 0; border-bottom: 1px solid var(--line); display: flex; gap: 1rem; align-items: baseline; }
     .principles li::before { content: counter(p, decimal-leading-zero); font: 400 0.78rem/1 var(--mono); color: var(--accent); }
 
@@ -232,13 +232,13 @@
 
   <header class="site">
     <div class="wrap">
-      <a class="mark" href="#top" aria-label="Frank John Begornia, home">fjb<span>.</span>dev</a>
+      <a class="mark" href="#top" aria-label="Frank John Begornia, home">franknstayn<span>.</span></a>
       <nav aria-label="Sections">
         <ul>
           <li class="opt"><a href="#about">About</a></li>
           <li><a href="#experience">Experience</a></li>
           <li class="opt"><a href="#skills">Skills</a></li>
-          <li><a href="#work">Work</a></li>
+          <li class="tiny"><a href="#work">Work</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
@@ -414,7 +414,7 @@
           </article>
           <article class="card reveal">
             <span class="tag">2019 · Side project</span>
-            <h3><a href="designer.html">Jersey designer prototype</a></h3>
+            <h3>Jersey designer prototype</h3>
             <p>An early browser-based uniform customizer: recolor jersey panels, add text and images on a canvas, front and back views.</p>
             <div class="stack">Fabric.js · SVG · jQuery</div>
           </article>
@@ -445,7 +445,7 @@
       <div class="wrap reveal">
         <div class="num" style="font: 500 0.8rem/1.6 var(--mono); color: var(--accent); letter-spacing: .08em">06 / Contact</div>
         <h2 id="contact-title">Have something that needs building?</h2>
-        <p>I'm open to conversations about full-stack and frontend architecture roles, Nuxt and Vue projects, and modernizing existing apps.</p>
+        <p>Questions about a project, a Nuxt or Vue codebase, or an older app that needs modernizing? Send me an email.</p>
         <div class="actions">
           <a class="btn primary" href="mailto:frank.begornia@yahoo.com">frank.begornia@yahoo.com</a>
           <a class="btn" href="https://github.com/franknstayn" rel="me">github.com/franknstayn</a>
@@ -457,7 +457,6 @@
   <footer>
     <div class="wrap">
       <span>© <span id="y">2026</span> Frank John Begornia</span>
-      <span>Built by hand. No framework, just HTML and CSS.</span>
     </div>
   </footer>
   <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
