@@ -105,11 +105,72 @@
       font: 600 1rem/1 var(--mono); letter-spacing: -0.02em; text-decoration: none;
     }
     .mark span { color: var(--accent); }
-    nav ul { display: flex; gap: clamp(0.9rem, 3vw, 2rem); list-style: none; margin: 0; padding: 0; }
-    nav a { font-size: 0.9rem; color: var(--muted); text-decoration: none; }
-    nav a:hover { color: var(--ink); }
-    @media (max-width: 40rem) { nav li.opt { display: none; } }
-    @media (max-width: 24rem) { nav li.tiny { display: none; } }
+    .site-nav ul { display: flex; gap: clamp(0.9rem, 3vw, 2rem); list-style: none; margin: 0; padding: 0; }
+    .site-nav a { font-size: 0.9rem; color: var(--muted); text-decoration: none; }
+    .site-nav a:hover { color: var(--ink); }
+
+    /* Hamburger: only on small screens, where the inline nav is hidden */
+    .menu-btn {
+      display: none; place-items: center; width: 2.75rem; height: 2.75rem; margin-right: -0.6rem;
+      background: none; border: 0; border-radius: 10px; color: var(--ink); cursor: pointer;
+    }
+    .menu-btn:hover { background: color-mix(in srgb, var(--ink) 7%, transparent); }
+    .menu-btn svg { width: 1.4rem; height: 1.4rem; }
+    @media (max-width: 40rem) {
+      .site-nav { display: none; }
+      .menu-btn { display: grid; }
+    }
+
+    /* Navigation drawer: a modal <dialog> whose sheet slides in from the right.
+       A horizontal scroll-snap container drives the slide, so it can be swiped shut. */
+    .Drawer {
+      --drawer-width: min(20em, 82dvw, 100dvw - 24px);
+      --drawer-backdrop: 0;
+      inset: 0; width: auto; height: auto; max-width: none; max-height: none;
+      margin: 0; padding: 0; background: transparent; border: 0; overflow: visible;
+      color: var(--ink);
+    }
+    .Drawer::backdrop { background: #000; opacity: calc(var(--drawer-backdrop) / 2); }
+    .Drawer-scroller {
+      position: relative; display: grid;
+      /* Spacer on the left (closed stop, scrollLeft 0), sheet on the right (open stop). */
+      grid-template-columns: 100% var(--drawer-width);
+      overflow-x: scroll; overscroll-behavior: none; scrollbar-width: none;
+      scroll-snap-type: x mandatory;
+    }
+    .Drawer-scroller::-webkit-scrollbar { display: none; }
+    @media (prefers-reduced-motion: no-preference) { .Drawer-scroller { scroll-behavior: smooth; } }
+    .Drawer-scroller::before { content: ""; scroll-snap-align: start; }
+    .Drawer-sheet {
+      display: flex; flex-direction: column; height: 100svh; overflow-y: auto; scrollbar-width: none;
+      scroll-snap-align: end;
+      background: var(--paper); border-left: 1px solid var(--line);
+      padding: 0.6rem 1.5rem 2rem;
+    }
+    .Drawer-top { display: flex; align-items: center; justify-content: space-between; min-height: 3.1rem; margin-bottom: 1.5rem; }
+    .Drawer-top .label { font: 500 0.75rem/1 var(--mono); text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); }
+    .Drawer-close { display: grid; }
+    .Drawer ul { list-style: none; margin: 0; padding: 0; counter-reset: d; }
+    .Drawer li { counter-increment: d; border-bottom: 1px solid var(--line); }
+    .Drawer li a {
+      display: flex; align-items: baseline; gap: 0.9rem; padding: 0.95rem 0;
+      font: 400 1.6rem/1.2 var(--serif); text-decoration: none; color: var(--ink);
+    }
+    .Drawer li a::before { content: counter(d, decimal-leading-zero); font: 400 0.75rem/1 var(--mono); color: var(--accent); }
+    .Drawer li a:hover { color: var(--accent); }
+    .Drawer-foot { margin-top: auto; padding-top: 2rem; display: grid; gap: 0.6rem; }
+    .Drawer-foot .btn { justify-content: center; }
+    @supports (animation-timeline: scroll()) {
+      .Drawer {
+        timeline-scope: --drawer-fade;
+        animation: fade-drawer-backdrop linear both;
+        animation-timeline: --drawer-fade;
+      }
+      .Drawer-scroller { scroll-timeline: --drawer-fade x; }
+      @property --drawer-backdrop { syntax: '<number>'; inherits: true; initial-value: 0; }
+      /* scrollLeft 0 = closed, max = open */
+      @keyframes fade-drawer-backdrop { 0% { --drawer-backdrop: 0 } 100% { --drawer-backdrop: 1 } }
+    }
 
     /* Hero */
     .hero { padding-block: clamp(4rem, 12vw, 8.5rem) clamp(3rem, 8vw, 5.5rem); }
@@ -262,17 +323,44 @@
   <header class="site">
     <div class="wrap">
       <a class="mark" href="#top" aria-label="Frank John Begornia, home">franknstayn<span>.</span></a>
-      <nav aria-label="Sections">
+      <nav class="site-nav" aria-label="Sections">
         <ul>
-          <li class="opt"><a href="#about">About</a></li>
+          <li><a href="#about">About</a></li>
           <li><a href="#experience">Experience</a></li>
-          <li class="opt"><a href="#skills">Skills</a></li>
-          <li class="tiny"><a href="#work">Work</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#work">Work</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
+      <button class="menu-btn" id="drawer-open" type="button" aria-label="Menu" aria-expanded="false" aria-controls="drawer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+      </button>
     </div>
   </header>
+
+  <dialog class="Drawer" id="drawer" aria-label="Menu">
+    <div class="Drawer-scroller">
+      <nav class="Drawer-sheet" aria-label="Sections">
+        <div class="Drawer-top">
+          <span class="label">Menu</span>
+          <button class="menu-btn Drawer-close" id="drawer-close" type="button" aria-label="Close menu" autofocus>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="Drawer-foot">
+          <a class="btn primary" href="mailto:frank.begornia@yahoo.com">Email me</a>
+          <a class="btn" href="https://github.com/franknstayn" rel="me">GitHub</a>
+        </div>
+      </nav>
+    </div>
+  </dialog>
 
   <main id="main">
     <section class="hero wrap" id="top" aria-labelledby="hero-title">
@@ -523,6 +611,70 @@
       <span>© <span id="y">2026</span> Frank John Begornia</span>
     </div>
   </footer>
-  <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+
+    (() => {
+      const drawer = document.getElementById('drawer');
+      const openBtn = document.getElementById('drawer-open');
+      const closeBtn = document.getElementById('drawer-close');
+      const scroller = drawer.querySelector('.Drawer-scroller');
+      const sheet = drawer.querySelector('.Drawer-sheet');
+      let pendingHash = null;
+
+      const openDrawer = () => {
+        drawer.showModal();
+        // Closed stop is scrollLeft 0 (the dialog's default), so this slides the sheet in.
+        scroller.scrollTo({ left: scroller.scrollWidth, behavior: 'auto' });
+      };
+      // Slide out; the observer closes the dialog once the sheet has left the screen.
+      const closeDrawer = () => scroller.scrollTo({ left: 0, behavior: 'auto' });
+
+      const onDrawerClosed = () => {
+        if (!drawer.open) return;
+        drawer.close();
+        openBtn.setAttribute('aria-expanded', 'false');
+        if (pendingHash) {
+          const target = document.querySelector(pendingHash);
+          history.pushState(null, '', pendingHash);
+          pendingHash = null;
+          if (target) {
+            target.scrollIntoView();
+            target.setAttribute('tabindex', '-1');
+            target.focus({ preventScroll: true });
+          }
+        }
+      };
+
+      const visibleThreshold = 1 / window.innerWidth;
+      new IntersectionObserver((entries) => {
+        const entry = entries.at(-1);
+        if (entry.intersectionRatio < visibleThreshold) onDrawerClosed();
+        if (entry.intersectionRatio === 1) openBtn.setAttribute('aria-expanded', 'true');
+      }, { root: drawer, threshold: [visibleThreshold, 1] }).observe(sheet);
+
+      if (!CSS.supports('animation-timeline: scroll()')) {
+        scroller.addEventListener('scroll', () => {
+          const max = scroller.scrollWidth - scroller.clientWidth;
+          drawer.style.setProperty('--drawer-backdrop', max ? scroller.scrollLeft / max : 0);
+        });
+      }
+
+      openBtn.addEventListener('click', openDrawer);
+      closeBtn.addEventListener('click', closeDrawer);
+      drawer.addEventListener('click', (e) => {
+        const link = e.target.closest('a[href^="#"]');
+        if (link) { e.preventDefault(); pendingHash = link.getAttribute('href'); closeDrawer(); return; }
+        if (!sheet.contains(e.target)) closeDrawer();
+      });
+      drawer.addEventListener('cancel', (e) => {
+        if (e.cancelable) { e.preventDefault(); closeDrawer(); }
+      });
+      // If the screen grows past the mobile breakpoint while open, just close it.
+      matchMedia('(min-width: 40.01rem)').addEventListener('change', (e) => {
+        if (e.matches && drawer.open) { drawer.close(); openBtn.setAttribute('aria-expanded', 'false'); }
+      });
+    })();
+  </script>
 </body>
 </html>
