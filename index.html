@@ -65,6 +65,7 @@
     *, *::before, *::after { box-sizing: border-box; }
 
     html { scroll-behavior: smooth; }
+    section[id] { scroll-margin-top: 4rem; }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
     body {
@@ -198,6 +199,34 @@
     .card .stack { margin-top: auto; padding-top: 0.6rem; font: 400 0.8rem/1.5 var(--mono); color: var(--muted); }
     .card a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
     .card .tag { font: 500 0.72rem/1 var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--accent); }
+
+    /* Featured projects */
+    .featured { display: grid; gap: 1.5rem; margin-bottom: clamp(3rem, 7vw, 4.5rem); }
+    .feature {
+      display: grid; grid-template-columns: 1.25fr 1fr; align-items: center; gap: clamp(1.5rem, 4vw, 3rem);
+      background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: clamp(1rem, 2.5vw, 1.5rem);
+    }
+    .feature:nth-child(even) .media { order: 2; }
+    @media (max-width: 56rem) {
+      .feature { grid-template-columns: 1fr; }
+      .feature:nth-child(even) .media { order: 0; }
+    }
+    .feature .media {
+      display: block; border-radius: 12px; overflow: hidden; border: 1px solid var(--line);
+      background: var(--paper); aspect-ratio: 16 / 10;
+    }
+    .feature .media video, .feature .media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .feature .body { display: flex; flex-direction: column; gap: 0.8rem; padding-inline-end: 0.5rem; }
+    .feature h3 { font: 400 clamp(1.6rem, 3vw, 2.1rem)/1.1 var(--serif); letter-spacing: -0.015em; }
+    .feature p { margin: 0; color: var(--muted); }
+    .feature .tag { font: 500 0.72rem/1 var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--accent); }
+    .points { margin: 0; padding-left: 1.1rem; color: var(--muted); font-size: 0.95rem; }
+    .points li { margin-bottom: 0.3rem; }
+    .points li::marker { color: var(--accent); }
+    .feature .stack { font: 400 0.8rem/1.5 var(--mono); color: var(--muted); }
+    .links a { font-weight: 500; color: var(--accent); text-decoration: none; }
+    .links a:hover { text-decoration: underline; }
+    .subhead { font: 500 0.8rem/1.6 var(--mono); text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin: 0 0 1rem; }
 
     /* Principles */
     .principles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 0 2.5rem; counter-reset: p; }
@@ -381,6 +410,47 @@
           <div class="num">04 / Work</div>
           <h2 id="work-title">Selected work</h2>
         </div>
+        <div class="featured">
+          <article class="feature reveal" aria-labelledby="pasign-title">
+            <div class="media">
+              <video controls preload="none" playsinline poster="assets/projects/team-pasign-poster.jpg" width="1280" height="800" aria-label="Team PaSign demo: an admin places fields, two people sign, and the signed PDF is downloaded">
+                <source src="assets/projects/team-pasign-demo.mp4" type="video/mp4">
+              </video>
+            </div>
+            <div class="body">
+              <span class="tag">Side project · 2026</span>
+              <h3 id="pasign-title">Team PaSign</h3>
+              <p>A self-hosted PDF signing app for small teams. Upload a PDF, place signature, initials, date and text fields for each person, and send everyone their own private signing link. Signers draw, type or upload a signature. When all have signed, the server stamps the PDF and adds an audit-trail page with times, IPs and file hashes.</p>
+              <ul class="points">
+                <li>Saved signatures protected by a signer-chosen PIN, with lockout after wrong tries</li>
+                <li>PDF composed on the server with pdf-lib; field positions stored in PDF points</li>
+                <li>Runs in Docker on SQLite, or on Netlify with Blobs and Postgres</li>
+              </ul>
+              <div class="stack">Nuxt 4 · Nuxt UI · pdf-lib · PDF.js · SQLite / Postgres · Docker</div>
+              <div class="links"><a href="https://github.com/franknstayn/team-pasign">Source on GitHub <span aria-hidden="true">↗</span></a></div>
+            </div>
+          </article>
+
+          <article class="feature reveal" aria-labelledby="moto-title">
+            <a class="media" href="https://motowear-studio.non-prod-only.workers.dev/" tabindex="-1" aria-hidden="true">
+              <img src="assets/projects/motowear-studio.jpg" width="1280" height="800" loading="lazy" decoding="async" alt="">
+            </a>
+            <div class="body">
+              <span class="tag">Prototype · 2026</span>
+              <h3 id="moto-title">MotoWear Studio</h3>
+              <p>A 3D riding-jersey designer in the browser. Start from a style, turn the jersey around, colour and pattern each panel, set a rider name and number with arched lettering and outlines, drop on logos, then download a draft package. Designs are saved as structured JSON in the browser.</p>
+              <ul class="points">
+                <li>Three.js viewer with on-demand rendering and a low-power mode for phones</li>
+                <li>Falls back to a flat panel view when WebGL is missing</li>
+                <li>Draft SVGs embed the lettering fonts they use</li>
+              </ul>
+              <div class="stack">Nuxt 4 · Three.js · Pinia · Zod · Tailwind · Cloudflare Workers</div>
+              <div class="links"><a href="https://motowear-studio.non-prod-only.workers.dev/">Try the prototype <span aria-hidden="true">↗</span></a></div>
+            </div>
+          </article>
+        </div>
+
+        <h3 class="subhead reveal">Also from my day-to-day work</h3>
         <div class="work">
           <article class="card reveal">
             <span class="tag">Enterprise</span>
@@ -411,12 +481,6 @@
             <h3>Maps, charts &amp; 3D</h3>
             <p>Data-heavy interfaces with maps, charts, calendars, data grids and 3D or canvas-based graphics.</p>
             <div class="stack">MapLibre · Three.js · ApexCharts · AG Grid</div>
-          </article>
-          <article class="card reveal">
-            <span class="tag">2019 · Side project</span>
-            <h3>Jersey designer prototype</h3>
-            <p>An early browser-based uniform customizer: recolor jersey panels, add text and images on a canvas, front and back views.</p>
-            <div class="stack">Fabric.js · SVG · jQuery</div>
           </article>
         </div>
       </div>
