@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Frank John Begornia · Senior Full-Stack Web Developer</title>
+  <meta name="description" content="Frank John Begornia is a senior full-stack web developer in the Philippines with 12 years of experience building Vue, Nuxt and Node.js applications, APIs and containerized deployments.">
+  <meta property="og:title" content="Frank John Begornia · Senior Full-Stack Web Developer">
+  <meta property="og:description" content="12 years building web applications with Vue, Nuxt, Node.js, PostgreSQL, Docker and Kubernetes.">
+  <meta property="og:type" content="profile">
+  <link rel="icon" href="favicon/favicon-32x32.png" sizes="32x32">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light dark;
+
+      --paper-light: #f6f4ef;
+      --paper-dark: #121416;
+      --surface-light: #ffffff;
+      --surface-dark: #1a1d20;
+      --ink-light: #1b1d1f;
+      --ink-dark: #e9e7e2;
+      --muted-light: #5d6166;
+      --muted-dark: #a0a4a9;
+      --line-light: #dedad1;
+      --line-dark: #2c3035;
+      --accent-light: #1f6f5c;
+      --accent-dark: #6fd3b4;
+
+      --paper: var(--paper-light);
+      --surface: var(--surface-light);
+      --ink: var(--ink-light);
+      --muted: var(--muted-light);
+      --line: var(--line-light);
+      --accent: var(--accent-light);
+
+      @media (prefers-color-scheme: dark) {
+        --paper: var(--paper-dark);
+        --surface: var(--surface-dark);
+        --ink: var(--ink-dark);
+        --muted: var(--muted-dark);
+        --line: var(--line-dark);
+        --accent: var(--accent-dark);
+      }
+
+      @supports (color: light-dark(white, black)) {
+        --paper: light-dark(var(--paper-light), var(--paper-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --ink: light-dark(var(--ink-light), var(--ink-dark));
+        --muted: light-dark(var(--muted-light), var(--muted-dark));
+        --line: light-dark(var(--line-light), var(--line-dark));
+        --accent: light-dark(var(--accent-light), var(--accent-dark));
+      }
+
+      --serif: "Fraunces", Georgia, serif;
+      --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+      --measure: 68rem;
+
+      accent-color: var(--accent);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 400 1.0625rem/1.65 var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+    a:hover { color: var(--accent); }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+    ::selection { background: var(--accent); color: var(--paper); }
+
+    .skip {
+      position: absolute; left: 1rem; top: -3rem;
+      background: var(--ink); color: var(--paper);
+      padding: 0.5rem 0.9rem; border-radius: 6px; z-index: 10;
+    }
+    .skip:focus { top: 1rem; }
+
+    .wrap { width: min(100% - 2.5rem, var(--measure)); margin-inline: auto; }
+
+    /* Header */
+    header.site {
+      position: sticky; top: 0; z-index: 5;
+      background: color-mix(in srgb, var(--paper) 86%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    header.site .wrap {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 1rem; min-height: 3.75rem;
+    }
+    .mark {
+      font: 600 1rem/1 var(--mono); letter-spacing: -0.02em; text-decoration: none;
+    }
+    .mark span { color: var(--accent); }
+    nav ul { display: flex; gap: clamp(0.9rem, 3vw, 2rem); list-style: none; margin: 0; padding: 0; }
+    nav a { font-size: 0.9rem; color: var(--muted); text-decoration: none; }
+    nav a:hover { color: var(--ink); }
+    @media (max-width: 40rem) { nav li.opt { display: none; } }
+
+    /* Hero */
+    .hero { padding-block: clamp(4rem, 12vw, 8.5rem) clamp(3rem, 8vw, 5.5rem); }
+    .eyebrow {
+      font: 500 0.8rem/1 var(--mono); text-transform: uppercase; letter-spacing: 0.12em;
+      color: var(--accent); margin: 0 0 1.4rem;
+      display: flex; align-items: center; gap: 0.6rem;
+    }
+    .eyebrow::before {
+      content: ""; width: 0.55rem; height: 0.55rem; border-radius: 50%;
+      background: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 20%, transparent);
+    }
+    h1 {
+      font: 400 clamp(2.6rem, 7.5vw, 5.4rem)/1.02 var(--serif);
+      letter-spacing: -0.025em; margin: 0 0 1.6rem; max-width: 14ch;
+      text-wrap: balance;
+    }
+    h1 em { font-style: italic; color: var(--accent); }
+    .lede { font-size: clamp(1.1rem, 2vw, 1.3rem); color: var(--muted); max-width: 40rem; margin: 0 0 2.4rem; text-wrap: pretty; }
+    .lede strong { color: var(--ink); font-weight: 500; }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.75rem 1.2rem; border-radius: 999px; font-weight: 500; font-size: 0.95rem;
+      text-decoration: none; border: 1px solid var(--line); transition: border-color .2s, background-color .2s, color .2s;
+    }
+    .btn.primary { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+    .btn.primary:hover { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+    .btn:not(.primary):hover { border-color: var(--ink); color: var(--ink); }
+
+    .facts {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+      margin-top: clamp(3rem, 7vw, 4.5rem); border-top: 1px solid var(--line);
+    }
+    .facts div { padding: 1.25rem 1rem 0 0; }
+    .facts dt { font: 500 0.75rem/1.2 var(--mono); text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+    .facts dd { margin: 0.4rem 0 0; font: 400 1.6rem/1.2 var(--serif); }
+
+    /* Sections */
+    section.block { padding-block: clamp(3.5rem, 8vw, 6rem); border-top: 1px solid var(--line); }
+    .section-head { display: grid; grid-template-columns: minmax(0, 14rem) 1fr; gap: 1rem 3rem; }
+    @media (max-width: 48rem) { .section-head { grid-template-columns: 1fr; } }
+    .section-head .num { font: 500 0.8rem/1.6 var(--mono); color: var(--accent); letter-spacing: 0.08em; }
+    h2 { font: 400 clamp(1.8rem, 4vw, 2.6rem)/1.1 var(--serif); letter-spacing: -0.02em; margin: 0.2rem 0 0; }
+    h3 { font: 600 1.1rem/1.35 var(--sans); margin: 0; }
+
+    /* About */
+    .about p { margin: 0 0 1.1rem; max-width: 42rem; text-wrap: pretty; }
+    .about p:first-child { font-size: 1.2rem; color: var(--ink); }
+    .about p { color: var(--muted); }
+
+    /* Experience */
+    .jobs { list-style: none; margin: 0; padding: 0; }
+    .job { display: grid; grid-template-columns: minmax(0, 14rem) 1fr; gap: 0.5rem 3rem; padding-block: 2rem; }
+    .job + .job { border-top: 1px dashed var(--line); }
+    @media (max-width: 48rem) { .job { grid-template-columns: 1fr; } }
+    .when { font: 400 0.85rem/1.6 var(--mono); color: var(--muted); }
+    .where { color: var(--muted); font-size: 0.95rem; margin: 0.2rem 0 0.9rem; }
+    .job ul { margin: 0; padding-left: 1.1rem; color: var(--muted); }
+    .job li { margin-bottom: 0.35rem; padding-left: 0.2rem; }
+    .job li::marker { color: var(--accent); }
+    .now { font: 500 0.7rem/1 var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--accent);
+           border: 1px solid currentColor; border-radius: 999px; padding: 0.25rem 0.5rem; margin-left: 0.5rem; vertical-align: 2px; }
+
+    /* Skills */
+    .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1rem; }
+    .skill {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 1.4rem 1.4rem 1.2rem;
+    }
+    .skill h3 { font: 500 0.78rem/1 var(--mono); text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); margin-bottom: 1rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; margin: 0; padding: 0; }
+    .tags li {
+      font-size: 0.88rem; padding: 0.25rem 0.65rem; border-radius: 999px;
+      background: color-mix(in srgb, var(--ink) 5%, transparent); border: 1px solid var(--line);
+    }
+
+    /* Work */
+    .work { display: grid; grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); gap: 1rem; }
+    .card {
+      position: relative; display: flex; flex-direction: column; gap: 0.7rem;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 1.5rem;
+      transition: border-color .2s, translate .2s;
+    }
+    .card:has(a:hover) { border-color: var(--accent); translate: 0 -2px; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.97rem; }
+    .card .stack { margin-top: auto; padding-top: 0.6rem; font: 400 0.8rem/1.5 var(--mono); color: var(--muted); }
+    .card a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+    .card .tag { font: 500 0.72rem/1 var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--accent); }
+
+    /* Principles */
+    .principles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 0 2.5rem; counter-reset: p; }
+    .principles li { counter-increment: p; padding: 1rem 0; border-bottom: 1px solid var(--line); display: flex; gap: 1rem; align-items: baseline; }
+    .principles li::before { content: counter(p, decimal-leading-zero); font: 400 0.78rem/1 var(--mono); color: var(--accent); }
+
+    /* Contact */
+    .contact { text-align: left; }
+    .contact h2 { font-size: clamp(2.2rem, 6vw, 4rem); max-width: 16ch; margin-bottom: 1.5rem; }
+    .contact p { color: var(--muted); max-width: 36rem; margin: 0 0 2rem; }
+
+    footer { border-top: 1px solid var(--line); padding-block: 2rem; color: var(--muted); font-size: 0.88rem; }
+    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+
+    /* Scroll reveal: decorative, progressive enhancement only */
+    @media (prefers-reduced-motion: no-preference) {
+      @supports ((animation-timeline: view()) and (animation-range: entry)) {
+        @keyframes rise {
+          from { opacity: 0; translate: 0 1.5rem; }
+        }
+        .reveal {
+          animation: rise auto ease-out backwards;
+          animation-timeline: view();
+          animation-range: entry 0% entry 60%;
+        }
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site">
+    <div class="wrap">
+      <a class="mark" href="#top" aria-label="Frank John Begornia, home">fjb<span>.</span>dev</a>
+      <nav aria-label="Sections">
+        <ul>
+          <li class="opt"><a href="#about">About</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li class="opt"><a href="#skills">Skills</a></li>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" id="top" aria-labelledby="hero-title">
+      <p class="eyebrow">Senior Full-Stack Web Developer · Philippines</p>
+      <h1 id="hero-title">Frank John Begornia. I build web apps <em>end to end.</em></h1>
+      <p class="lede">
+        <strong>12 years</strong> shipping production web applications: Vue and Nuxt frontends, Node.js and NestJS APIs,
+        relational databases, and the Docker and Kubernetes setups that run them.
+        Currently a senior developer at <strong>Rev21Labs</strong> in Pasig City.
+      </p>
+      <div class="actions">
+        <a class="btn primary" href="mailto:frank.begornia@yahoo.com">Get in touch</a>
+        <a class="btn" href="#work">See my work</a>
+        <a class="btn" href="https://github.com/franknstayn" rel="me">GitHub</a>
+      </div>
+
+      <dl class="facts">
+        <div><dt>Experience</dt><dd>12 years</dd></div>
+        <div><dt>Focus</dt><dd>Vue · Nuxt · Node</dd></div>
+        <div><dt>Based in</dt><dd>Philippines</dd></div>
+        <div><dt>Now at</dt><dd>Rev21Labs</dd></div>
+      </dl>
+    </section>
+
+    <section class="block" id="about" aria-labelledby="about-title">
+      <div class="wrap section-head reveal">
+        <div>
+          <div class="num">01 / About</div>
+          <h2 id="about-title">Frontend to the server it runs on</h2>
+        </div>
+        <div class="about">
+          <p>I design, build, deploy and maintain web applications and enterprise software, from the component library down to the reverse proxy.</p>
+          <p>Most of my days are spent in Vue 3 and Nuxt, with TypeScript, Pinia and Tailwind on the front and Node.js, Express or NestJS on the back. I work with PostgreSQL, MySQL and SQL Server, and I take care of the authentication pieces most teams would rather avoid: OAuth/OIDC, SSO, token and refresh-token flows.</p>
+          <p>I'm just as comfortable debugging a CSP header, a Traefik route or a failing Jenkins build as I am refining a UI. A lot of my work is modernizing older apps, including migrations from Vue 2 to Vue 3 and Nuxt 3/4.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="experience" aria-labelledby="exp-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="num">02 / Experience</div>
+          <h2 id="exp-title">Where I've worked</h2>
+        </div>
+
+        <ol class="jobs">
+          <li class="job reveal">
+            <div class="when">2024 — Present</div>
+            <div>
+              <h3>Senior Full-Stack Web Developer <span class="now">Now</span></h3>
+              <p class="where">Rev21Labs, Inc. · Pasig City</p>
+              <ul>
+                <li>Build and maintain scalable apps with Vue.js, Nuxt and TypeScript, with reusable component and app architecture.</li>
+                <li>Develop REST APIs with Node.js, Express and NestJS on PostgreSQL, MySQL and SQL Server.</li>
+                <li>Implement authentication, token management, OAuth/OIDC and enterprise SSO.</li>
+                <li>Containerize with Docker, deploy to Kubernetes and the cloud, and run CI/CD on Jenkins.</li>
+                <li>Configure Nginx, reverse proxies, SSL/TLS and CSP, and fix production issues across the stack.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="job reveal">
+            <div class="when">Mar 2020 — Sep 2024</div>
+            <div>
+              <h3>Web Developer / Full-Stack Developer</h3>
+              <p class="where">JK2L2 Inc. · Pasig City</p>
+              <ul>
+                <li>Built responsive, business-critical web applications with modern JavaScript frameworks.</li>
+                <li>Created reusable components and modules shared across multiple projects.</li>
+                <li>Delivered dashboards, reporting, calendars, data grids and charts for business tools.</li>
+                <li>Integrated third-party APIs and supported apps from development through production.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="job reveal">
+            <div class="when">2019</div>
+            <div>
+              <h3>Web Developer</h3>
+              <p class="where">Zed Philippines · Pasig City</p>
+              <ul>
+                <li>Turned business and design requirements into responsive web interfaces.</li>
+                <li>Built reusable UI modules and connected them to backend APIs and relational databases.</li>
+                <li>Worked with designers, QA and stakeholders across the development lifecycle.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="job reveal">
+            <div class="when">2014</div>
+            <div>
+              <h3>BS Information Technology</h3>
+              <p class="where">Cavite State University · Main Campus</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="block" id="skills" aria-labelledby="skills-title">
+      <div class="wrap">
+        <div class="section-head reveal" style="margin-bottom: 2.5rem">
+          <div class="num">03 / Skills</div>
+          <h2 id="skills-title">The toolkit</h2>
+        </div>
+        <div class="skills">
+          <article class="skill reveal">
+            <h3>Frontend</h3>
+            <ul class="tags"><li>Vue 2 &amp; 3</li><li>Nuxt 3 &amp; 4</li><li>TypeScript</li><li>JavaScript</li><li>Vite</li><li>Pinia</li><li>Tailwind CSS</li><li>Nuxt UI</li><li>DaisyUI</li></ul>
+          </article>
+          <article class="skill reveal">
+            <h3>Backend</h3>
+            <ul class="tags"><li>Node.js</li><li>NestJS</li><li>Express</li><li>Nitro</li><li>REST APIs</li><li>SSR</li><li>OAuth / OIDC</li><li>SSO</li></ul>
+          </article>
+          <article class="skill reveal">
+            <h3>Data</h3>
+            <ul class="tags"><li>PostgreSQL</li><li>MySQL</li><li>SQL Server</li><li>Sequelize</li><li>Schema design</li><li>Query tuning</li></ul>
+          </article>
+          <article class="skill reveal">
+            <h3>DevOps &amp; Cloud</h3>
+            <ul class="tags"><li>Docker</li><li>Kubernetes</li><li>Jenkins</li><li>Nginx</li><li>Traefik</li><li>Portainer</li><li>Coolify</li><li>Google Cloud</li><li>SSL/TLS</li><li>CSP</li></ul>
+          </article>
+          <article class="skill reveal">
+            <h3>Integrations</h3>
+            <ul class="tags"><li>PayPal</li><li>Google Maps / Places</li><li>MapLibre</li><li>Firebase Remote Config</li><li>MSAL</li><li>reCAPTCHA</li></ul>
+          </article>
+          <article class="skill reveal">
+            <h3>Interactive UI</h3>
+            <ul class="tags"><li>Three.js</li><li>Fabric.js</li><li>ApexCharts</li><li>FullCalendar</li><li>AG Grid</li><li>DataTables</li><li>Sharp</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="work" aria-labelledby="work-title">
+      <div class="wrap">
+        <div class="section-head reveal" style="margin-bottom: 2.5rem">
+          <div class="num">04 / Work</div>
+          <h2 id="work-title">Selected work</h2>
+        </div>
+        <div class="work">
+          <article class="card reveal">
+            <span class="tag">Enterprise</span>
+            <h3>Enterprise web applications</h3>
+            <p>Reusable architectures, authentication flows, dashboards, API integrations and business workflows for production apps.</p>
+            <div class="stack">Nuxt · Vue · Node.js · REST · SQL</div>
+          </article>
+          <article class="card reveal">
+            <span class="tag">Architecture</span>
+            <h3>Modern Nuxt architecture</h3>
+            <p>Nuxt 3 and 4 apps with Nitro server APIs, SSR, runtime config, route rules, server proxies and shared Nuxt layers.</p>
+            <div class="stack">Nuxt 4 · Nitro · Pinia · Layers</div>
+          </article>
+          <article class="card reveal">
+            <span class="tag">Infrastructure</span>
+            <h3>Containerized deployments</h3>
+            <p>Build and deploy pipelines on private registries, plus troubleshooting the networking, proxy and build issues in between.</p>
+            <div class="stack">Docker · Kubernetes · Jenkins · Nginx</div>
+          </article>
+          <article class="card reveal">
+            <span class="tag">Integrations</span>
+            <h3>Payments &amp; API integrations</h3>
+            <p>PayPal and other payment providers, identity providers and third-party APIs wired into real business flows.</p>
+            <div class="stack">PayPal · OAuth/OIDC · MSAL · REST</div>
+          </article>
+          <article class="card reveal">
+            <span class="tag">Interactive</span>
+            <h3>Maps, charts &amp; 3D</h3>
+            <p>Data-heavy interfaces with maps, charts, calendars, data grids and 3D or canvas-based graphics.</p>
+            <div class="stack">MapLibre · Three.js · ApexCharts · AG Grid</div>
+          </article>
+          <article class="card reveal">
+            <span class="tag">2019 · Side project</span>
+            <h3><a href="designer.html">Jersey designer prototype</a></h3>
+            <p>An early browser-based uniform customizer: recolor jersey panels, add text and images on a canvas, front and back views.</p>
+            <div class="stack">Fabric.js · SVG · jQuery</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="how-title">
+      <div class="wrap">
+        <div class="section-head reveal" style="margin-bottom: 2rem">
+          <div class="num">05 / How I work</div>
+          <h2 id="how-title">What I'm good at</h2>
+        </div>
+        <ul class="principles reveal">
+          <li>Component-based frontend architecture</li>
+          <li>Full-stack app and REST API design</li>
+          <li>Auth, OAuth/OIDC and SSO</li>
+          <li>Database-driven applications</li>
+          <li>Containers and CI/CD pipelines</li>
+          <li>Cloud deployment and reverse proxies</li>
+          <li>App security and production debugging</li>
+          <li>Legacy modernization and Vue/Nuxt migrations</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="block contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap reveal">
+        <div class="num" style="font: 500 0.8rem/1.6 var(--mono); color: var(--accent); letter-spacing: .08em">06 / Contact</div>
+        <h2 id="contact-title">Have something that needs building?</h2>
+        <p>I'm open to conversations about full-stack and frontend architecture roles, Nuxt and Vue projects, and modernizing existing apps.</p>
+        <div class="actions">
+          <a class="btn primary" href="mailto:frank.begornia@yahoo.com">frank.begornia@yahoo.com</a>
+          <a class="btn" href="https://github.com/franknstayn" rel="me">github.com/franknstayn</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© <span id="y">2026</span> Frank John Begornia</span>
+      <span>Built by hand. No framework, just HTML and CSS.</span>
+    </div>
+  </footer>
+  <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+</body>
+</html>
